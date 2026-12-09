@@ -1,0 +1,269 @@
+/* Carga de la fuente Bard desde la carpeta fonts/ (respaldo para títulos interiores) */
+@font-face {
+  font-family: 'Bard';
+  src: url('../fonts/bardn.TTF') format('truetype'),
+       url('../fonts/bardn.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --bg-dark: #070a0e;
+  --text-main: #e6edf3;
+  --text-muted: #9ba8b5;
+  --accent: #7fa6c9;
+  --glass: rgba(10, 15, 22, 0.68);
+  --border: rgba(155, 168, 181, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background-color: #000000;
+  color: var(--text-main);
+  line-height: 1.7;
+}
+
+/* IMAGEN DE FONDO PERMANENTE (encajada completa sin recortes en móvil ni PC) */
+.bg-fixed {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+  object-position: center center;
+  background-color: #000000;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Velo sutil sobre la imagen */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(7, 10, 14, 0.1) 0%, rgba(7, 10, 14, 0.55) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* VÍDEO INICIAL (solo en index.html) */
+.bg-video {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: contain;
+  object-position: center center;
+  z-index: 50;
+  background-color: #000000;
+  transition: opacity 1.4s ease-out;
+}
+
+.bg-video.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Botón discreto para saltar el vídeo */
+.skip-btn {
+  position: fixed;
+  top: 1.5rem;
+  right: 1.8rem;
+  z-index: 60;
+  background: rgba(7, 10, 14, 0.65);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 0.45rem 1.1rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.6s ease, color 0.3s ease;
+}
+
+.skip-btn:hover {
+  color: var(--text-main);
+}
+
+.skip-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* PORTADA PRINCIPAL (index.html) */
+.hero-viewport {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100vh;
+  pointer-events: none;
+}
+
+/* Grupo del logotipo + frase que asciende hasta la parte superior */
+.hero-intro-group {
+  position: absolute;
+  left: 50%;
+  top: 52%; /* Punto de partida en el centro antes de subir */
+  transform: translate(-50%, -50%);
+  width: 92vw;
+  max-width: 680px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: auto;
+  transition:
+    top 2.2s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 2.2s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 1.6s ease-out;
+}
+
+/* Estado final: anclado en la parte superior de la pantalla */
+.hero-intro-group.rise-up {
+  top: 2.2rem;
+  transform: translate(-50%, 0);
+  opacity: 1;
+}
+
+.hero-logo {
+  width: min(82vw, 460px);
+  height: auto;
+  margin-bottom: 0.65rem;
+  filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.9));
+}
+
+.hero-intro-group p {
+  max-width: 540px;
+  margin: 0 auto;
+  color: #cbd5e1;
+  font-size: 1.05rem;
+  font-weight: 300;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+/* ESTRUCTURA DE LAS 5 PÁGINAS INTERIORES (relleno en la parte superior) */
+.page-top-area {
+  position: relative;
+  z-index: 10;
+  width: 92vw;
+  max-width: 1120px;
+  height: calc(100vh - 7.5rem);
+  margin: 0 auto;
+  padding-top: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.page-header {
+  width: 100%;
+  text-align: center;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  font-family: 'Bard', serif;
+  font-size: clamp(2.8rem, 5.5vw, 4.5rem);
+  font-weight: normal;
+  letter-spacing: 0.05em;
+  color: #f0f6fc;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+}
+
+/* Zona superior preparada para ir añadiendo contenido */
+.top-content-slot {
+  width: 100%;
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+/* MENÚ HORIZONTAL GRANDE EN LA PARTE INFERIOR */
+nav.bottom-nav {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 92vw;
+  max-width: 1120px;
+  background: rgba(7, 10, 14, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 60px;
+  padding: 1.05rem 2.5rem;
+  z-index: 20;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.7);
+}
+
+nav.bottom-nav ul {
+  list-style: none;
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-around;
+  gap: 1.2rem;
+}
+
+nav.bottom-nav a {
+  display: inline-block;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 1.08rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  padding: 0.25rem 0.4rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+
+nav.bottom-nav a:hover,
+nav.bottom-nav a.active {
+  color: #ffffff;
+  border-bottom-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Adaptación para móvil */
+@media (max-width: 768px) {
+  .hero-intro-group.rise-up {
+    top: 1.5rem;
+  }
+  .hero-logo {
+    width: min(86vw, 340px);
+  }
+  .hero-intro-group p {
+    font-size: 0.92rem;
+  }
+  nav.bottom-nav {
+    width: 95vw;
+    bottom: 1rem;
+    padding: 0.85rem 1.2rem;
+    overflow-x: auto;
+  }
+  nav.bottom-nav ul {
+    justify-content: flex-start;
+    gap: 1.3rem;
+  }
+  nav.bottom-nav a {
+    font-size: 0.9rem;
+  }
+  .page-top-area {
+    padding-top: 1.5rem;
+  }
+}

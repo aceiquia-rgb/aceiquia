@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AceiquiA — Inicio</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Imagen fija de fondo permanente -->
+  <video class="bg-fixed" id="bgLoopVideo" autoplay muted playsinline preload="auto">
+  <source src="media/gotas1.mp4" type="video/mp4">
+</video>
+
+  <!-- Vídeo inicial a pantalla completa -->
+  <video class="bg-video" id="introVideo" autoplay muted playsinline preload="auto">
+    <source src="media/aceiquiavideo.mp4" type="video/mp4">
+  </video>
+
+  <!-- Botón discreto para saltar el vídeo -->
+  <button class="skip-btn" id="skipBtn">Saltar intro</button>
+
+  <!-- Velo sutil para mejorar el contraste del texto -->
+  <div class="overlay"></div>
+
+  <!-- Contenedor principal de portada -->
+  <main class="hero-viewport">
+    <div class="hero-intro-group" id="heroGroup">
+      <img src="media/logon.png" alt="AceiquiA" class="hero-logo">
+      <p>Un rincón tranquilo donde guardar acordes, versos, reflexiones y kilómetros recorridos.</p>
+    </div>
+  </main>
+
+  <!-- Menú horizontal grande en la parte inferior -->
+  <nav class="bottom-nav">
+    <ul>
+      <li><a href="index.html" class="active">Inicio</a></li>
+      <li><a href="musica.html">Música</a></li>
+      <li><a href="poesia.html">Poesía</a></li>
+      <li><a href="filosofia.html">Filosofía</a></li>
+      <li><a href="motos.html">Motos</a></li>
+      <li><a href="sobre-mi.html">Sobre mí</a></li>
+    </ul>
+  </nav>
+
+  <script>
+    const video = document.getElementById('introVideo');
+    const skipBtn = document.getElementById('skipBtn');
+    const heroGroup = document.getElementById('heroGroup');
+    const bgLoopVideo = document.getElementById('bgLoopVideo');
+    const clipsFondo = [
+      'media/gotas1.mp4',
+      'media/gotas2.mp4',
+      'media/gotas3.mp4'
+    ];
+    let indiceClip = 0;
+
+    if (bgLoopVideo) {
+      bgLoopVideo.addEventListener('ended', () => {
+        indiceClip = (indiceClip + 1) % clipsFondo.length;
+        bgLoopVideo.src = clipsFondo[indiceClip];
+        bgLoopVideo.play().catch(() => {});
+      });
+    }
+
+    function terminarIntro() {
+      if (video) {
+        video.classList.add('fade-out');
+        setTimeout(() => {
+          video.style.display = 'none';
+        }, 1450);
+      }
+      if (skipBtn) skipBtn.classList.add('hidden');
+
+      // Inicia el ascenso suave del logo y la frase hacia la parte superior
+      if (heroGroup) {
+        requestAnimationFrame(() => {
+          heroGroup.classList.add('rise-up');
+        });
+      }
+    }
+
+    if (video) {
+      video.play().catch(() => {});
+      video.addEventListener('ended', terminarIntro);
+      video.addEventListener('error', terminarIntro);
+      skipBtn.addEventListener('click', terminarIntro);
+    } else {
+      terminarIntro();
+    }
+  </script>
+
+</body>
+</html>
