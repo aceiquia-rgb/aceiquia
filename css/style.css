@@ -33,20 +33,27 @@ html, body {
   line-height: 1.7;
 }
 
-/* IMAGEN DE FONDO PERMANENTE (encajada completa sin recortes en móvil ni PC) */
+/* IMAGEN / VÍDEO DE FONDO PERMANENTE A PANTALLA COMPLETA */
 .bg-fixed {
   position: fixed;
   inset: 0;
   width: 100vw;
   height: 100vh;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center center;
   background-color: #000000;
   z-index: 1;
   pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.45s ease;
 }
 
-/* Velo sutil sobre la imagen */
+.bg-fixed.bg-hidden {
+  opacity: 0;
+  z-index: 0;
+}
+
+/* Velo sutil sobre el fondo */
 .overlay {
   position: fixed;
   inset: 0;
@@ -61,11 +68,11 @@ html, body {
   inset: 0;
   width: 100vw;
   height: 100vh;
-  object-fit: contain;
-  object-position: center center;
-  z-index: 50;
-  background-color: #000000;
-  transition: opacity 1.4s ease-out;
+  object-fit: cover;
+  object-position: 2% 32%; /* Prueba 15%, 20% o 25% para bajar la imagen y que salga la cabeza entera */
+  background-color: #000000; /* Tapa por completo el vídeo de gotas hasta que termine la intro */
+  z-index: 10;
+  transition: opacity 1.4s ease;
 }
 
 .bg-video.fade-out {
@@ -242,28 +249,73 @@ nav.bottom-nav a.active {
 /* Adaptación para móvil */
 @media (max-width: 768px) {
   .hero-intro-group.rise-up {
-    top: 1.5rem;
+    transform: translateY(15vh);
+    transform: translatex(-20vh)
   }
+}
+@media (max-width: 768px) {
   .hero-logo {
-    width: min(86vw, 340px);
+    width: min( 85vw, 340px);
   }
+
   .hero-intro-group p {
     font-size: 0.92rem;
   }
-  nav.bottom-nav {
-    width: 95vw;
-    bottom: 1rem;
-    padding: 0.85rem 1.2rem;
-    overflow-x: auto;
-  }
-  nav.bottom-nav ul {
-    justify-content: flex-start;
-    gap: 1.3rem;
-  }
-  nav.bottom-nav a {
-    font-size: 0.9rem;
-  }
+
   .page-top-area {
     padding-top: 1.5rem;
+  }
+}
+/* MENÚ PIRAMIDAL EN MÓVILES (1 arriba, 2 en medio, 3 abajo) */
+@media (max-width: 768px) {
+  nav.bottom-nav {
+    width: 92vw !important;
+    max-width: 400px !important;
+    bottom: 1rem !important;
+    padding: 0.75rem 1rem !important;
+    border-radius: 26px !important;
+    overflow-x: visible !important;
+  }
+
+  nav.bottom-nav ul {
+    display: grid !important;
+    grid-template-columns: repeat(6, 1fr) !important;
+    gap: 0.55rem 0.4rem !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    justify-items: center !important;
+    align-items: center !important;
+  }
+
+  /* 1. Arriba: Inicio */
+  nav.bottom-nav ul li:nth-child(1) {
+    grid-column: 1 / -1 !important;
+  }
+
+  /* 2. En medio: Música y Poesía */
+  nav.bottom-nav ul li:nth-child(2),
+  nav.bottom-nav ul li:nth-child(3) {
+    grid-column: span 3 !important;
+  }
+
+  /* 3. Abajo: Filosofía, Motos y Sobre mí */
+  nav.bottom-nav ul li:nth-child(4),
+  nav.bottom-nav ul li:nth-child(5),
+  nav.bottom-nav ul li:nth-child(6) {
+    grid-column: span 2 !important;
+  }
+
+  nav.bottom-nav ul li a {
+    font-size: 0.76rem !important;
+    padding: 0.25rem 0.4rem !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Ajuste para pantallas verticales (móviles) */
+@media (orientation: portrait) {
+  .bg-video {
+    object-fit: contain;
   }
 }
