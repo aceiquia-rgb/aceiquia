@@ -9,9 +9,8 @@
 <body>
 
   <!-- Imagen fija de fondo permanente -->
-  <video class="bg-fixed" id="bgLoopVideo" autoplay muted playsinline preload="auto">
-  <source src="media/gotas1.mp4" type="video/mp4">
-</video>
+<video id="bgLoopA" class="bg-fixed" muted playsinline preload="auto" src="media/gotas1.mp4"></video>
+<video id="bgLoopB" class="bg-fixed bg-hidden" muted playsinline preload="auto" src="media/gotas2.mp4"></video>
 
   <!-- Vídeo inicial a pantalla completa -->
   <video class="bg-video" id="introVideo" autoplay muted playsinline preload="auto">
@@ -48,22 +47,61 @@
     const video = document.getElementById('introVideo');
     const skipBtn = document.getElementById('skipBtn');
     const heroGroup = document.getElementById('heroGroup');
-    const bgLoopVideo = document.getElementById('bgLoopVideo');
-    const clipsFondo = [
-      'media/gotas1.mp4',
-      'media/gotas2.mp4',
-      'media/gotas3.mp4'
-    ];
-    let indiceClip = 0;
+    
+ const clipsFondo = [
+    'media/gotas1.mp4',
+    'media/gotas2.mp4',
+    'media/gotas3.mp4'
+  ];
 
-    if (bgLoopVideo) {
-      bgLoopVideo.addEventListener('ended', () => {
-        indiceClip = (indiceClip + 1) % clipsFondo.length;
-        bgLoopVideo.src = clipsFondo[indiceClip];
-        bgLoopVideo.play().catch(() => {});
-      });
-    }
+  const vidA = document.getElementById('bgLoopA');
+  const vidB = document.getElementById('bgLoopB');
+  let activo = vidA;
+  let reserva = vidB;
+  let indiceActual = 0;
+  let cambiando = false;
 
+  if (vidA && vidB) {
+    vidA.play().catch(() => {});
+    vidB.load();
+
+    const iniciarFundido = () => {
+      if (cambiando) return;
+      cambiando = true;
+
+      // 1. Arranca el vídeo de reserva que ya estaba precargado
+      reserva.currentTime = 0;
+      reserva.play().catch(() => {});
+      reserva.classList.remove('bg-hidden');
+
+      // 2. Desvanece suavemente el vídeo actual sobre el nuevo
+      activo.classList.add('bg-hidden');
+
+      // 3. Cuando termina el fundido (480 ms), pausa el viejo y precarga el siguiente
+      setTimeout(() => {
+        activo.pause();
+        const anterior = activo;
+        activo = reserva;
+        reserva = anterior;
+
+        indiceActual = (indiceActual + 1) % clipsFondo.length;
+        const siguienteIndice = (indiceActual + 1) % clipsFondo.length;
+        reserva.src = clipsFondo[siguienteIndice];
+        reserva.load();
+        cambiando = false;
+      }, 480);
+    };
+
+    const vigilarFinal = (e) => {
+      const v = e.target;
+      if (v === activo && v.duration && (v.duration - v.currentTime <= 0.45)) {
+        iniciarFundido();
+      }
+    };
+
+    vidA.addEventListener('timeupdate', vigilarFinal);
+    vidB.addEventListener('timeupdate', vigilarFinal);
+  }
     function terminarIntro() {
       if (video) {
         video.classList.add('fade-out');
