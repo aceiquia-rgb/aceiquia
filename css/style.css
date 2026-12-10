@@ -255,7 +255,7 @@ nav.bottom-nav a.active {
 }
 @media (max-width: 768px) {
   .hero-intro-group.rise-up {
-    transform: translate(0px, -18vh); /* Primer valor: izquierda/derecha | Segundo valor: arriba/abajo */
+    transform: translate(-10px, -50vh); /* Primer valor: izquierda/derecha | Segundo valor: arriba/abajo */
   }
 }
 
