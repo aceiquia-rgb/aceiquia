@@ -249,7 +249,7 @@ nav.bottom-nav a.active {
 /* Adaptación para móvil */
 @media (max-width: 768px) {
   .hero-intro-group.rise-up {
-    transform: translateY(15vh);
+    transform: translateY(300vh);
     transform: translatex(-20vh)
   }
 }
