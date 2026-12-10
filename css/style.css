@@ -249,15 +249,12 @@ nav.bottom-nav a.active {
 /* Adaptación para móvil */
 @media (max-width: 768px) {
   .hero-intro-group.rise-up {
-    transform: translateY(600vh);
-    transform: translatex(-70vh)
+    transform: translate(0px, -18vh); /* Primer valor: izquierda/derecha | Segundo valor: arriba/abajo */
   }
-}
-@media (max-width: 768px) {
-  .hero-intro-group.rise-up {
-    transform: translate(-10px, -50vh); /* Primer valor: izquierda/derecha | Segundo valor: arriba/abajo */
+
+  .hero-logo {
+    width: min(85vw, 340px);
   }
-}
 
   .hero-intro-group p {
     font-size: 0.92rem;
@@ -266,9 +263,8 @@ nav.bottom-nav a.active {
   .page-top-area {
     padding-top: 1.5rem;
   }
-}
-/* MENÚ PIRAMIDAL EN MÓVILES (1 arriba, 2 en medio, 3 abajo) */
-@media (max-width: 768px) {
+
+  /* MENÚ PIRAMIDAL EN MÓVILES (1 arriba, 2 en medio, 3 abajo) */
   nav.bottom-nav {
     width: 92vw !important;
     max-width: 400px !important;
